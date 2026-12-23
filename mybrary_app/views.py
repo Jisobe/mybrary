@@ -80,4 +80,4 @@ class FriendViewSet(viewsets.ModelViewSet):
    def get_queryset(self):
       if self.request.user.is_superuser:
          return Friend.objects.all()
-      return Friend.objects.filter(owner=self.request.user)
+      return Friend.objects.filter(Q(from_user=self.request.user) | Q(to_user=self.request.user))

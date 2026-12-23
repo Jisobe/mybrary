@@ -4,8 +4,19 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load KEY=value pairs from the project's .env file (no extra package needed)
+env_path = BASE_DIR / '.env'
+if env_path.exists():
+    for line in env_path.read_text().splitlines():
+        if '=' in line and not line.strip().startswith('#'):
+            key, value = line.split('=', 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-3@7x+kj3d%(!tpr@2qb5njv#zws5&ss5$nu4pey+l=3w9xep30'
+SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured('SECRET_KEY is missing. Add it to the .env file in the project root (see README).')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

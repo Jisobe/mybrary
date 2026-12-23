@@ -38,3 +38,8 @@
 .carousel-item{
   height:fit-content;
 }
+/* Added December 2026: Open Library covers vary in size, so cap the height */
+.carousel-cover{
+  max-height: 500px;
+  width: auto;
+}
